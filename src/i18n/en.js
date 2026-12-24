@@ -56,6 +56,10 @@ export default {
       message: 'The message must be at least 10 characters long', subject: 'Please choose a subject',
     },
   },
+  servicePages: {
+    label: "Services in detail (in French)", site: "Website creation in N'Djamena", app: "Mobile apps in Chad",
+    design: "Logo and graphic design in N'Djamena", video: "Video editing in N'Djamena",
+  },
   footer: {
     ctaTitle1: 'Ready to launch', ctaTitle2: 'your project?', ctaCard1: 'Book a free', ctaCard2: '15-minute discovery call',
     navigation: 'Navigation', more: 'More', contact: 'Contact',

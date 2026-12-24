@@ -1,6 +1,6 @@
 // Runs after `vite build`: writes the HTML that visitors and search engines receive.
 //   dist/index.html      home page, prerendered (served for "/")
-//   dist/pages/*.html    /portfolio, /devis, /rendez-vous, /audit: own title, meta and content
+//   dist/pages/*.html    /portfolio, /devis, /rendez-vous, /audit and the service pages: own title, meta and content
 //   dist/app.html        empty shell, not indexed: /admin, private pages, 404. Also the
 //                        template of the blog pages (public/api/page.php)
 // See public/.htaccess for the routing.
@@ -16,7 +16,7 @@ const shell = readFileSync(path.join(dist, 'index.html'), 'utf8');
 const marker = '<div id="root"></div>';
 if (!shell.includes(marker)) throw new Error('prerender: <div id="root"></div> not found in dist/index.html');
 
-const { render, renderPage, knowledge, posts } = await import(pathToFileURL(path.join(ssrDir, 'entry-server.js')).href);
+const { render, renderPage, knowledge, posts, servicePaths } = await import(pathToFileURL(path.join(ssrDir, 'entry-server.js')).href);
 const html = render('/');
 
 // Built-in content the website assistant answers from (api/chat.php; private, see api/.htaccess)
@@ -58,6 +58,7 @@ const PAGES = [
   { route: '/devis' },
   { route: '/rendez-vous' },
   { route: '/audit' },
+  ...servicePaths.map((route) => ({ route })),
 ];
 mkdirSync(path.join(dist, 'pages'), { recursive: true });
 for (const { route, hydrate } of PAGES) {

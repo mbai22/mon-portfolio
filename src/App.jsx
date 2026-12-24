@@ -15,6 +15,7 @@ import WhatsAppWidget from './components/WhatsAppWidget'
 import PortfolioPage from './pages/PortfolioPage'
 import BlogPostPage from './pages/BlogPostPage'
 import NotFoundPage from './pages/NotFoundPage'
+import { serviceLinks } from './data/serviceLinks'
 import { usePageMeta } from './hooks/usePageMeta'
 import { ContentProvider } from './content/ContentContext'
 import { trackOutboundClicks, trackView } from './content/track'
@@ -24,6 +25,7 @@ const AdminApp = lazy(() => import('./admin/AdminApp'))
 const QuotePage = lazy(() => import('./pages/QuotePage'))
 const BookingPage = lazy(() => import('./pages/BookingPage'))
 const AuditPage = lazy(() => import('./pages/AuditPage'))
+const ServicePage = lazy(() => import('./pages/ServicePage'))
 const ClientPage = lazy(() => import('./pages/ClientPage'))
 const DocumentPage = lazy(() => import('./pages/DocumentPage'))
 
@@ -80,6 +82,9 @@ function PublicSite() {
           <Route path="/devis" element={<QuotePage />} />
           <Route path="/rendez-vous" element={<BookingPage />} />
           <Route path="/audit" element={<AuditPage />} />
+          {serviceLinks.map(({ slug }) => (
+            <Route key={slug} path={`/${slug}`} element={<ServicePage slug={slug} />} />
+          ))}
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </Suspense>

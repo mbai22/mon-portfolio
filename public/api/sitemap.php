@@ -8,7 +8,11 @@ require __DIR__ . '/_posts.php';
 header('Content-Type: application/xml; charset=utf-8');
 
 $urls = '';
-foreach (['/', '/portfolio', '/devis', '/rendez-vous', '/audit'] as $path) {
+$pages = [
+    '/', '/creation-site-internet-ndjamena', '/application-mobile-tchad', '/logo-design-graphique-ndjamena',
+    '/montage-video-ndjamena', '/portfolio', '/devis', '/rendez-vous', '/audit',
+];
+foreach ($pages as $path) {
     $urls .= "  <url><loc>https://willydev.online$path</loc></url>\n";
 }
 foreach (blog_posts() as $p) {

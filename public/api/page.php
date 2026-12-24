@@ -120,7 +120,11 @@ $html = '<main><article><header class="article-header section-darker"><div class
     . '</div></header><div class="section-light article-main"><div class="container article-container">'
     . ($image !== '' ? '<img class="article-cover" src="' . e($image) . '" alt="' . e($post['imageAlt']) . '" width="1600" height="900" />' : '')
     . '<div class="article-body">' . $body . '<h2>À lire aussi</h2><ul>' . $more
-    . '<li><a href="/">Willy Dev, développeur web et mobile à N’Djamena</a></li><li><a href="/portfolio">Portfolio</a></li></ul>'
+    . '<li><a href="/">Willy Dev, développeur web et mobile à N’Djamena</a></li><li><a href="/portfolio">Portfolio</a></li>'
+    . '<li><a href="/creation-site-internet-ndjamena">Création de site internet à N’Djamena</a></li>'
+    . '<li><a href="/application-mobile-tchad">Application mobile au Tchad</a></li>'
+    . '<li><a href="/logo-design-graphique-ndjamena">Logo et design graphique à N’Djamena</a></li>'
+    . '<li><a href="/montage-video-ndjamena">Montage vidéo à N’Djamena</a></li></ul>'
     . '</div></div></div></article></main>';
 $swap('#<noscript>\s*<h1>.*?</noscript>#s', '');
 $shell = str_replace('<div id="root"></div>', '<div id="root" data-static>' . $html . '</div>', $shell);

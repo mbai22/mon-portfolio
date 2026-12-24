@@ -9,6 +9,7 @@ import { AppContent } from './App.jsx'
 import { I18nProvider } from './contexts/I18nContext.jsx'
 import { defaultContent } from './content/defaults'
 import { normalizePost } from './data/posts'
+import { serviceLinks } from './data/serviceLinks'
 import { takeRecordedMeta } from './hooks/usePageMeta'
 
 // What the website assistant knows by default (public/api/chat.php)
@@ -20,6 +21,8 @@ export const knowledge = {
   projects: defaultContent.projects.map(({ title, client, type, description, stack }) => ({ title, client, type, description, stack })),
   testimonials: defaultContent.testimonials.map(({ name, role, content }) => ({ name, role, content })),
 }
+
+export const servicePaths = serviceLinks.map(({ slug }) => `/${slug}`)
 
 // Built-in articles, for the server-side blog pages and sitemap (public/api/page.php, sitemap.php)
 export const posts = defaultContent.posts.map(normalizePost)

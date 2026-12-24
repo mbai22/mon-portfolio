@@ -14,7 +14,9 @@ import './css/footer.css'
 import './css/blog.css'
 import './css/portfolio-page.css'
 import './css/tools.css'
+import './css/service-page.css'
 import App from './App.jsx'
+import { serviceLinks } from './data/serviceLinks'
 import { I18nProvider } from './contexts/I18nContext.jsx'
 
 // Register Service Worker for PWA (production only: it caches cache-first and would serve stale modules in dev)
@@ -44,6 +46,7 @@ const PAGE_BUNDLES = {
   '/devis': () => import('./pages/QuotePage'),
   '/rendez-vous': () => import('./pages/BookingPage'),
   '/audit': () => import('./pages/AuditPage'),
+  ...Object.fromEntries(serviceLinks.map(({ slug }) => [`/${slug}`, () => import('./pages/ServicePage')])),
 }
 
 // - Home and /portfolio are prerendered at build time (scripts/prerender.mjs): reuse that HTML.

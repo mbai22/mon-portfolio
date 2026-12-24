@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { CalendarClock, ChevronsRight, Gauge } from 'lucide-react';
+import { ArrowUpRight, CalendarClock, ChevronsRight, Gauge } from 'lucide-react';
 import Eyebrow from './Eyebrow';
 import { useSectionNav } from '../hooks/useSectionNav';
 import { useLocalizedSection } from '../content/useContent';
+import { serviceLinks } from '../data/serviceLinks';
 import { useI18n } from '../i18n/context';
 
 export default function Services() {
@@ -77,6 +78,14 @@ export default function Services() {
             </article>
           ))}
         </div>
+
+        <nav className="services-pages" aria-label={t('servicePages.label')}>
+          <ul className="service-links">
+            {serviceLinks.map((s) => (
+              <li key={s.slug}><Link to={`/${s.slug}`}>{t(`servicePages.${s.key}`)} <ArrowUpRight size={16} aria-hidden="true" /></Link></li>
+            ))}
+          </ul>
+        </nav>
 
         <div className="tool-cta-band">
           <p>

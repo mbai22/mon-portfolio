@@ -55,6 +55,10 @@ export default {
       message: 'Le message doit contenir au moins 10 caractères', subject: 'Veuillez sélectionner un sujet',
     },
   },
+  servicePages: {
+    label: "Les services en détail", site: "Création de site internet à N'Djamena", app: "Application mobile au Tchad",
+    design: "Logo et design graphique à N'Djamena", video: "Montage vidéo à N'Djamena",
+  },
   footer: {
     ctaTitle1: 'Prêt à lancer', ctaTitle2: 'votre projet ?', ctaCard1: 'Réservez un appel', ctaCard2: 'découverte de 15 min',
     navigation: 'Navigation', more: 'Plus', contact: 'Contact',
