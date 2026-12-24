@@ -97,7 +97,7 @@ function VideoCard({ video }) {
   const poster = video.poster ?? (video.youtubeId ? `https://i.ytimg.com/vi/${video.youtubeId}/hqdefault.jpg` : undefined);
 
   return (
-    <article className="pf-video">
+    <article className={`pf-video${video.vertical ? ' is-vertical' : ''}`}>
       <div className="pf-video-frame">
         {playing ? (
           video.youtubeId ? (
@@ -141,6 +141,8 @@ export default function PortfolioPage() {
   const code = useFilter(projects, 'type');
   const design = useFilter(designWorks, 'category');
   const video = useFilter(videoWorks, 'category');
+  const wideVideos = video.filtered.filter((item) => !item.vertical);
+  const verticalVideos = video.filtered.filter((item) => item.vertical);
   const [openWork, setOpenWork] = useState(null);
   const goTo = useSectionNav();
 
@@ -247,10 +249,17 @@ export default function PortfolioPage() {
             )}
           </SectionHead>
           {videoWorks.length > 0 ? (
-            <div className="pf-video-grid">
-              {video.filtered.map((item) => (
-                <VideoCard key={item.id} video={item} />
-              ))}
+            <div className="pf-video-groups">
+              {wideVideos.length > 0 && (
+                <div className="pf-video-grid">
+                  {wideVideos.map((item) => <VideoCard key={item.id} video={item} />)}
+                </div>
+              )}
+              {verticalVideos.length > 0 && (
+                <div className="pf-video-grid is-vertical">
+                  {verticalVideos.map((item) => <VideoCard key={item.id} video={item} />)}
+                </div>
+              )}
             </div>
           ) : (
             <EmptyState

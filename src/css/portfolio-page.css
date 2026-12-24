@@ -239,10 +239,20 @@
 }
 
 /* Montage vidéo */
+.pf-video-groups {
+  display: grid;
+  gap: 32px;
+}
+
 .pf-video-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 16px;
+}
+
+/* Stories and Reels (9:16) sit in their own, narrower grid */
+.pf-video-grid.is-vertical {
+  grid-template-columns: repeat(3, 1fr);
 }
 
 .pf-video {
@@ -259,6 +269,10 @@
   background-color: var(--bg-primary);
 }
 
+.pf-video.is-vertical .pf-video-frame {
+  aspect-ratio: 9 / 16;
+}
+
 .pf-video-frame iframe,
 .pf-video-frame video,
 .pf-video-poster,
@@ -269,6 +283,11 @@
   height: 100%;
   border: 0;
   object-fit: cover;
+}
+
+/* Never crop the video itself, whatever its proportions */
+.pf-video-frame video {
+  object-fit: contain;
 }
 
 .pf-video-play {
@@ -315,6 +334,14 @@
 
   .pf-video-grid {
     grid-template-columns: 1fr;
+  }
+
+  .pf-video-grid.is-vertical {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .pf-video.is-vertical .pf-video-body {
+    padding: 14px;
   }
 }
 

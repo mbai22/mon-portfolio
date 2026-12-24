@@ -100,6 +100,7 @@ export const schemas = {
       { name: 'youtubeId', label: 'Lien YouTube', type: 'youtube', help: 'Collez le lien de la vidéo (youtube.com/watch?v=… ou youtu.be/…). Sinon, laissez vide et renseignez un fichier MP4.' },
       { name: 'src', label: 'Fichier MP4 (lien)', type: 'text', help: 'Optionnel : /assets/portfolio/video/ma-video.mp4' },
       { name: 'poster', label: 'Image de couverture (pour un MP4)', type: 'image' },
+      { name: 'vertical', label: 'Vidéo verticale (story, Reels, TikTok)', type: 'checkbox' },
     ],
   },
 

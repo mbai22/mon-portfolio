@@ -143,8 +143,39 @@ export const designWorks = [
 //   category: 'Spot publicitaire',    // une des videoCategories ci-dessous
 //   youtubeId: 'ABCdef12345',
 //   // src: '/assets/portfolio/video/spot.mp4',
-//   // poster: '/assets/portfolio/video/spot.jpg',
+//   // poster: '/assets/portfolio/video/spot.webp',
+//   // vertical: true,               // format story / Reels (9:16)
 // },
-export const videoCategories = ['Spot publicitaire', 'Clip', 'Motion design', 'Réseaux sociaux'];
+export const videoCategories = ['Spot publicitaire', 'Clip', 'Événementiel', 'Motion design', 'Réseaux sociaux'];
 
-export const videoWorks = [];
+const VIDEO_DIR = '/assets/portfolio/video';
+
+const video = (slug, title, client, category, extra = {}) => ({
+  id: slug,
+  title,
+  client,
+  category,
+  src: `${VIDEO_DIR}/${slug}.mp4`,
+  poster: `${VIDEO_DIR}/${slug}.webp`,
+  ...extra,
+});
+
+const FNJOE = 'Forum National des Jeunes Opérateurs Économiques';
+const M2E = 'M2E École Polytechnique';
+const vertical = { vertical: true };
+
+export const videoWorks = [
+  video('treezy-235-dadjinho', 'Clip « 235 Dadjinho »', 'Treezy', 'Clip'),
+  video('terrasse-du-palais-spot', 'Spot Terrasse du Palais, Dschang', 'Terrasse du Palais', 'Spot publicitaire'),
+  video('salama-semaine-mondiale-de-la-paix', 'Semaine mondiale de la paix', 'Salama Peace Initiative', 'Événementiel'),
+  video('fnjoe-annonce', 'Annonce du forum FNJOE à Sarh', FNJOE, 'Événementiel'),
+  video('treezy-teaser', 'Teaser du clip de Treezy', 'Treezy', 'Clip'),
+  video('m2e-rencontre', 'Rencontre à l’école', M2E, 'Événementiel'),
+  video('fnjoe-interview', 'Interview pour le forum FNJOE', FNJOE, 'Événementiel'),
+  video('m2e-journee-portes-ouvertes', 'Journée portes ouvertes', M2E, 'Motion design', vertical),
+  video('press-book-digital', 'Press-book digital', 'Willy Dev', 'Réseaux sociaux', vertical),
+  video('face-camera-conseils', 'Vidéo face caméra avec effets de lumière', '', 'Réseaux sociaux', vertical),
+  video('face-camera-bureau', 'Vidéo face caméra au bureau', '', 'Réseaux sociaux', vertical),
+  video('face-camera-salon', 'Vidéo face caméra au salon', '', 'Réseaux sociaux', vertical),
+  video('story-voyage-douala', 'Story de voyage à Douala', '', 'Réseaux sociaux', vertical),
+];

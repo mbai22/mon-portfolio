@@ -49,6 +49,11 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  // Videos are large and streamed in ranges: let the browser handle them
+  if (url.pathname.endsWith('.mp4')) {
+    return;
+  }
+
   // Pages (/, /portfolio, /blog/...): network first so a new deploy is picked up,
   // cached app shell only when offline
   if (request.mode === 'navigate') {
