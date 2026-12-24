@@ -83,10 +83,28 @@ const ELITCOM = 'elit’com.';
 const ACADEMY = 'elit’com. Academy';
 const GCIC = 'Guess Consulting & Investment Capital';
 const EVOTECH = 'Evotech Tchad';
+const REINE = 'Reine du Sahel Impact';
+const CHRONO = 'Chrono Express';
 // Refontes personnelles d'affiches existantes, pas des commandes
 const REDESIGN = 'le défi « 30 jours, 30 designs »';
 
 const selectedWorks = [
+  work('reine-du-sahel-presentation', 'Présentation de l’identité visuelle', REINE, 'Identité visuelle'),
+  work('elitcom-academy-ia-pratique', 'Affiche de la formation « IA pratique »', ACADEMY, 'Affiche & flyer'),
+  work('chrono-express-logo-rouge', 'Logo Chrono Express, version sur fond rouge', CHRONO, 'Logo'),
+  work('reine-du-sahel-roll-up', 'Roll-up « Le Sahel de demain se construit ensemble »', REINE, 'Roll-up & signalétique'),
+  work('atpcp-affiche-dengue', 'Affiche de prévention « Dengue »', 'Association Tchadienne des Psychologues Cliniciens et Psychopathologues', 'Affiche & flyer'),
+  work('chrono-service-post-livraison', 'Publication « Vos envois, simplement »', 'Chrono Service', 'Réseaux sociaux'),
+  work('reine-du-sahel-mockup-mobile', 'Le symbole de la marque sur mobile', REINE, 'Identité visuelle'),
+  work('redesign-mois-du-livre-programme', 'Redesign de l’affiche « Mois du livre et de la lecture », version du 3 au 30 novembre', REDESIGN, 'Affiche & flyer'),
+  work('reine-du-sahel-post-vert', 'Publication « Le Sahel de demain », version verte', REINE, 'Réseaux sociaux'),
+  work('meetups-developpement-web', 'Visuel « Meetups » sur le développement web à l’ère de l’IA', 'Meetups', 'Réseaux sociaux'),
+  work('reine-du-sahel-logo', 'Logo Reine du Sahel Impact', REINE, 'Logo'),
+  work('chrono-express-logo', 'Logo Chrono Express', CHRONO, 'Logo'),
+  work('reine-du-sahel-post-ocre', 'Publication « Le Sahel de demain », version ocre', REINE, 'Réseaux sociaux'),
+  work('reine-du-sahel-logo-concept', 'Logo et concept de la marque', REINE, 'Identité visuelle'),
+  work('certificat-software-engineering', 'Visuel de certification « Software Engineering »', 'Willy Dev', 'Réseaux sociaux'),
+  work('reine-du-sahel-couleurs', 'Palette de couleurs et usages', REINE, 'Identité visuelle'),
   work('mpy-nangkere-panneau', 'Panneau publicitaire « L’excellence en architecture et en génie civil »', MPY, 'Roll-up & signalétique'),
   work('success-media-tv-logo', 'Logo Success Media TV', SUCCESS, 'Identité visuelle'),
   work('mab-bocal-marinade-verte', 'Étiquette de bocal « Marinade verte »', MAB, 'Packaging'),
