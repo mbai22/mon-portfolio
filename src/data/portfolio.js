@@ -10,7 +10,7 @@
 //   image: '/assets/portfolio/design/logo-cunicole-sahel.jpg',
 // },
 // Seules les catégories qui ont au moins une réalisation apparaissent dans les filtres.
-export const designCategories = ['Réseaux sociaux', 'Affiche & flyer', 'Carte de visite', 'Logo', 'Identité visuelle'];
+export const designCategories = ['Réseaux sociaux', 'Affiche & flyer', 'Carte de visite', 'Logo', 'Identité visuelle', 'Packaging', 'Roll-up & signalétique'];
 
 const VIA_NOU = 'Via Nou Rajaonha, community manager';
 const CUNICOLE = 'Ferme Cunicole Sahel';
@@ -66,7 +66,68 @@ const gamezoneWorks = [
   gamezone('tournoi-pes-fc', 'Affiche tournoi PES / FC', 'Affiche & flyer'),
 ];
 
+// Sélection de projets clients : slug = nom du fichier .webp dans DESIGN_DIR
+const work = (slug, title, client, category) => ({
+  id: slug,
+  title,
+  client,
+  category,
+  image: `${DESIGN_DIR}/${slug}.webp`,
+});
+
+const MPY = 'Ing. Mpy Nangkere, architecture et génie civil';
+const SUCCESS = 'Success Media TV';
+const MAB = 'MAB Grocery Store';
+const IMPACT = 'Impact4Africa';
+const ELITCOM = 'elit’com.';
+const ACADEMY = 'elit’com. Academy';
+const GCIC = 'Guess Consulting & Investment Capital';
+const EVOTECH = 'Evotech Tchad';
+// Refontes personnelles d'affiches existantes, pas des commandes
+const REDESIGN = 'le défi « 30 jours, 30 designs »';
+
+const selectedWorks = [
+  work('mpy-nangkere-panneau', 'Panneau publicitaire « L’excellence en architecture et en génie civil »', MPY, 'Roll-up & signalétique'),
+  work('success-media-tv-logo', 'Logo Success Media TV', SUCCESS, 'Identité visuelle'),
+  work('mab-bocal-marinade-verte', 'Étiquette de bocal « Marinade verte »', MAB, 'Packaging'),
+  work('mpy-nangkere-badges', 'Badges professionnels', MPY, 'Identité visuelle'),
+  work('elitcom-academy-certifications', 'Affiche « Certifications professionnelles »', ACADEMY, 'Affiche & flyer'),
+  work('speigy-affiche-concert', 'Affiche du concert de Speigy', 'Kinda Prod & Anometa House', 'Affiche & flyer'),
+  work('impact4africa-roll-up', 'Roll-up de présentation', IMPACT, 'Roll-up & signalétique'),
+  work('mpy-nangkere-post-batir-afrique', 'Publication « Bâtir l’Afrique de demain »', MPY, 'Réseaux sociaux'),
+  work('gcic-post-connecter', 'Publication « Connecter les opportunités et l’expertise »', GCIC, 'Réseaux sociaux'),
+  work('mab-etiquette-piment', 'Étiquette « Piment en poudre »', MAB, 'Packaging'),
+  work('elitcom-post-ia-metier', 'Carrousel « L’IA va-t-elle remplacer votre métier ? »', ELITCOM, 'Réseaux sociaux'),
+  work('success-media-tv-enseigne-bureau', 'Enseigne murale pour les bureaux', SUCCESS, 'Roll-up & signalétique'),
+  work('mbaininga-empire-gaming-logo', 'Logo Mbaininga Empire Gaming', 'Mbaininga Empire Gaming', 'Logo'),
+  work('mpy-nangkere-bloc-note', 'Bloc-notes « Building Excellence »', MPY, 'Identité visuelle'),
+  work('redesign-mbh-en-concert', 'Redesign de l’affiche « MBH La Bombe en concert »', REDESIGN, 'Affiche & flyer'),
+  work('success-media-tv-carte-de-visite', 'Carte de visite recto verso', SUCCESS, 'Carte de visite'),
+  work('elitcom-academy-roll-up', 'Roll-up « Certifications professionnelles »', ACADEMY, 'Roll-up & signalétique'),
+  work('evotech-tchad-post-technologie-intelligente', 'Publication « Sécurisez vos biens »', EVOTECH, 'Réseaux sociaux'),
+  work('impact4africa-brochure', 'Brochure trois volets', IMPACT, 'Affiche & flyer'),
+  work('mpy-nangkere-charte-logo', 'Charte graphique : les versions du logo', MPY, 'Identité visuelle'),
+  work('mab-etiquette-sunny-mangue', 'Étiquette de jus « Sunny Mangue »', MAB, 'Packaging'),
+  work('salama-challenge-digital', 'Visuel « Challenge Digital » de la Semaine mondiale de la paix', 'Salama Peace Initiative', 'Réseaux sociaux'),
+  work('vanneck-events-logo', 'Logo Vanneck Event’s', 'Vanneck Event’s, traiteur', 'Logo'),
+  work('success-media-tv-roll-up', 'Roll-up de présentation', SUCCESS, 'Roll-up & signalétique'),
+  work('elitcom-post-excel-2026', 'Publication « En 2026, la maîtrise d’Excel ne suffit plus »', ELITCOM, 'Réseaux sociaux'),
+  work('mojaking-kzy-ticket', 'Ticket du concert de Mojaking et Kzy', 'Mojaking et Kzy', 'Affiche & flyer'),
+  work('mpy-nangkere-casques', 'Casques de chantier aux couleurs de la marque', MPY, 'Identité visuelle'),
+  work('redesign-mois-du-livre', 'Redesign de l’affiche « Mois du livre et de la lecture »', REDESIGN, 'Affiche & flyer'),
+  work('gcic-post-experience-client', 'Publication « La meilleure expérience client »', GCIC, 'Réseaux sociaux'),
+  work('elitcom-academy-bloc-note', 'Bloc-notes « Former aujourd’hui, réussir demain »', ACADEMY, 'Identité visuelle'),
+  work('silky-events-banderole', 'Banderole Silky Événementiel', 'Silky Events', 'Roll-up & signalétique'),
+  work('impact4africa-carte-de-visite', 'Carte de visite recto verso', IMPACT, 'Carte de visite'),
+  work('mpy-nangkere-post-nos-valeurs', 'Publication « Nos valeurs, votre garantie »', MPY, 'Réseaux sociaux'),
+  work('evotech-tchad-roll-up', 'Roll-up de présentation', EVOTECH, 'Roll-up & signalétique'),
+  work('redesign-webinaire-cybersecurite', 'Redesign de l’affiche « Webinaire cybersécurité »', REDESIGN, 'Affiche & flyer'),
+  work('elitcom-academy-ia-marketing', 'Carrousel « Intelligence artificielle & marketing digital »', ACADEMY, 'Réseaux sociaux'),
+  work('evotech-tchad-post-camera', 'Publication « Caméra de sécurité »', EVOTECH, 'Réseaux sociaux'),
+];
+
 export const designWorks = [
+  ...selectedWorks,
   ...gamezoneWorks,
   {
     id: 'evotech-tchad-affiche-formation-maintenance',
