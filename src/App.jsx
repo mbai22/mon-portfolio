@@ -14,6 +14,7 @@ import Footer from './components/Footer'
 import WhatsAppWidget from './components/WhatsAppWidget'
 import PortfolioPage from './pages/PortfolioPage'
 import BlogPostPage from './pages/BlogPostPage'
+import NotFoundPage from './pages/NotFoundPage'
 import { usePageMeta } from './hooks/usePageMeta'
 import { ContentProvider } from './content/ContentContext'
 import { trackOutboundClicks, trackView } from './content/track'
@@ -79,7 +80,7 @@ function PublicSite() {
           <Route path="/devis" element={<QuotePage />} />
           <Route path="/rendez-vous" element={<BookingPage />} />
           <Route path="/audit" element={<AuditPage />} />
-          <Route path="*" element={<Home />} />
+          <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </Suspense>
       <Footer />

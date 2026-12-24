@@ -1,7 +1,8 @@
 # Hostinger (LiteSpeed / Apache): single-page app routing for React Router (BrowserRouter).
 # Real files and folders (send-email.php, robots.txt, sitemap.xml, /assets, sw.js...) are
-# served as-is. "/" is index.html (home page prerendered at build time); every other path
-# (/portfolio, /blog/mon-article...) gets the empty app shell app.html.
+# served as-is. "/" is index.html and the other public pages are in pages/, both prerendered at
+# build time. Blog articles and the 404 page come from api/page.php; the admin and the private
+# pages get the empty app shell app.html.
 Options -MultiViews
 DirectoryIndex index.html
 
@@ -25,6 +26,9 @@ DirectoryIndex index.html
   # Images uploaded from /admin are stored outside public_html (see api/image.php)
   RewriteRule ^uploads/(\d{4}/\d{2}/[a-z0-9-]+\.(?:jpg|png|webp|gif))$ api/image.php?f=$1 [L]
 
+  # Page list with every article, including those published from /admin
+  RewriteRule ^sitemap\.xml$ api/sitemap.php [L]
+
   RewriteRule ^(index|app)\.html$ - [L]
   RewriteCond %{REQUEST_FILENAME} -f [OR]
   RewriteCond %{REQUEST_FILENAME} -d
@@ -33,12 +37,17 @@ DirectoryIndex index.html
   # Missing static files stay 404 instead of returning the app
   RewriteRule ^assets/ - [L,R=404]
 
-  RewriteRule ^ app.html [L]
+  RewriteRule ^(portfolio|devis|rendez-vous|audit)/?$ pages/$1.html [L]
+  RewriteRule ^(admin|client|document)(/|$) app.html [L]
+  RewriteRule ^blog/([a-z0-9-]+)/?$ api/page.php?post=$1 [L]
+
+  # Unknown address: "page not found", with a real 404 status
+  RewriteRule ^ api/page.php [L]
 </IfModule>
 
 <IfModule mod_headers.c>
   # Always revalidate the HTML so a new deploy is picked up
-  <FilesMatch "^(index\.html|app\.html|sw\.js)$">
+  <FilesMatch "(\.html|^sw\.js)$">
     Header set Cache-Control "no-cache"
   </FilesMatch>
 

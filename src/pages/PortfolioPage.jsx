@@ -4,13 +4,27 @@ import Eyebrow from '../components/Eyebrow';
 import BeforeAfterList from '../components/BeforeAfter';
 import ProjectCard from '../components/ProjectCard';
 import { useContent, useProjects } from '../content/useContent';
-import { usePageMeta } from '../hooks/usePageMeta';
+import { usePageMeta, SITE_URL } from '../hooks/usePageMeta';
 import { useSectionNav } from '../hooks/useSectionNav';
 import { useI18n } from '../i18n/context';
 
 // Filter tabs only list categories that actually have work in them
 const usedCategories = (categories, works) => ['Tous', ...categories.filter((c) => works.some((w) => w.category === c))];
 // 'Tous' stays the internal value of the "all" filter; only its label is translated
+
+// Describes the MP4 videos to search engines (Google needs a poster and an upload date)
+const videoJsonLd = (videos) => ({
+  '@context': 'https://schema.org',
+  '@graph': videos.filter((v) => v.src && v.poster && v.uploadDate).map((v) => ({
+    '@type': 'VideoObject',
+    name: v.title,
+    description: [v.title, v.category, v.client && `réalisé pour ${v.client}`].filter(Boolean).join(', ') + '. Montage vidéo par Willy Dev, N\'Djamena.',
+    thumbnailUrl: new URL(v.poster, SITE_URL).href,
+    contentUrl: new URL(v.src, SITE_URL).href,
+    uploadDate: `${v.uploadDate}T12:00:00+01:00`,
+    duration: v.duration ? `PT${v.duration}S` : undefined,
+  })),
+});
 
 function useFilter(items, key, allLabel = 'Tous') {
   const [active, setActive] = useState(allLabel);
@@ -150,6 +164,7 @@ export default function PortfolioPage() {
     title: "Portfolio : applications web et mobiles, design graphique, montage vidéo | Willy Dev",
     description: "Toutes les réalisations de Willy Dev à N'Djamena : sites internet et applications web et mobiles, logos et identités visuelles, montages vidéo.",
     path: '/portfolio',
+    jsonLd: videoJsonLd(videoWorks),
   });
 
   useEffect(() => {

@@ -14,6 +14,7 @@ export default {
     baBefore: 'Before', baAfter: 'After', baCompare: 'Compare before and after: {title}',
     cta: "Let's talk about your project", close: 'Close', play: 'Play the video: {title}', zoom: 'Enlarge: {title}',
   },
+  notFound: { title: 'Page not found', text: 'This address does not exist or has moved.', home: 'Back to the home page' },
   post: { by: 'By Willy Dev', read: '{t} read', quote: 'Ask for a free quote', more: 'Read also' },
   quote: {
     eyebrow: 'Free quote', title: 'Estimate the cost of your project',

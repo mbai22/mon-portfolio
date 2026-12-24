@@ -39,9 +39,20 @@ const app = (
 )
 const root = document.getElementById('root')
 
-// The home page is prerendered at build time (scripts/prerender.mjs): reuse that HTML.
-// Other pages are served from an empty shell (app.html) and rendered from scratch.
-if (root.hasChildNodes()) {
+// Bundles of the prerendered pages, loaded before React takes over so the page doesn't blink
+const PAGE_BUNDLES = {
+  '/devis': () => import('./pages/QuotePage'),
+  '/rendez-vous': () => import('./pages/BookingPage'),
+  '/audit': () => import('./pages/AuditPage'),
+}
+
+// - Home and /portfolio are prerendered at build time (scripts/prerender.mjs): reuse that HTML.
+// - data-static: the HTML is there for search engines and the first paint; React replaces it.
+// - Other pages are served from an empty shell (app.html) and rendered from scratch.
+if ('static' in root.dataset) {
+  const bundle = PAGE_BUNDLES[window.location.pathname.replace(/\/$/, '')]
+  Promise.resolve(bundle?.()).catch(() => {}).then(() => createRoot(root).render(app))
+} else if (root.hasChildNodes()) {
   hydrateRoot(root, app)
 } else {
   createRoot(root).render(app)

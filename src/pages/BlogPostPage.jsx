@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
-import { Link, Navigate, useParams } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 import { ChevronsRight } from 'lucide-react';
+import NotFoundPage from './NotFoundPage';
 import Eyebrow from '../components/Eyebrow';
 import { useSectionNav } from '../hooks/useSectionNav';
 import { usePageMeta, SITE_URL } from '../hooks/usePageMeta';
@@ -59,7 +60,7 @@ export default function BlogPostPage() {
     window.scrollTo({ top: 0, behavior: 'instant' });
   }, [slug]);
 
-  if (!post) return loaded ? <Navigate to="/" replace /> : <main className="article-loading" aria-busy="true" />;
+  if (!post) return loaded ? <NotFoundPage /> : <main className="article-loading" aria-busy="true" />;
 
   const others = posts.filter((p) => p.slug !== post.slug).slice(0, 2);
 

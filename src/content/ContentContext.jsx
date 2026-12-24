@@ -1,8 +1,11 @@
 import { useEffect, useMemo, useState } from 'react';
 import { ContentContext, fetchRemoteContent, mergeContent } from './store';
 
+// Blog pages come with the edited articles already in the HTML (public/api/page.php)
+const embedded = () => (typeof window !== 'undefined' && window.__CONTENT__) || null;
+
 export function ContentProvider({ children }) {
-  const [remote, setRemote] = useState(null);
+  const [remote, setRemote] = useState(embedded);
   const [loaded, setLoaded] = useState(false);
   const [version, setVersion] = useState(0);
 

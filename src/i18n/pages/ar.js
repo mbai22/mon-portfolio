@@ -14,6 +14,7 @@ export default {
     baBefore: 'قبل', baAfter: 'بعد', baCompare: 'قارن قبل وبعد: {title}',
     cta: 'لنتحدث عن مشروعك', close: 'إغلاق', play: 'تشغيل الفيديو: {title}', zoom: 'تكبير: {title}',
   },
+  notFound: { title: 'الصفحة غير موجودة', text: 'هذا العنوان غير موجود أو تم تغييره.', home: 'العودة إلى الصفحة الرئيسية' },
   post: { by: 'بقلم ويلي ديف', read: 'مدة القراءة {t}', quote: 'اطلب عرض سعر مجاني', more: 'اقرأ أيضًا' },
   quote: {
     eyebrow: 'عرض سعر مجاني', title: 'قدّر تكلفة مشروعك',

@@ -14,6 +14,7 @@ export default {
     baBefore: 'Avant', baAfter: 'Après', baCompare: 'Comparer avant et après : {title}',
     cta: 'Discutons de votre projet', close: 'Fermer', play: 'Lire la vidéo : {title}', zoom: 'Agrandir : {title}',
   },
+  notFound: { title: 'Page introuvable', text: "Cette adresse n'existe pas ou a changé.", home: "Retour à l'accueil" },
   post: { by: 'Par Willy Dev', read: '{t} de lecture', quote: 'Demander un devis gratuit', more: 'À lire aussi' },
   quote: {
     eyebrow: 'Devis gratuit', title: 'Estimez le prix de votre projet',

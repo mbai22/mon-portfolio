@@ -150,13 +150,16 @@ export const videoCategories = ['Spot publicitaire', 'Clip', 'Événementiel', '
 
 const VIDEO_DIR = '/assets/portfolio/video';
 
-const video = (slug, title, client, category, extra = {}) => ({
+// duration in seconds; uploadDate = day it went online (both read by Google)
+const video = (slug, duration, title, client, category, extra = {}) => ({
   id: slug,
   title,
   client,
   category,
   src: `${VIDEO_DIR}/${slug}.mp4`,
   poster: `${VIDEO_DIR}/${slug}.webp`,
+  duration,
+  uploadDate: '2026-12-23',
   ...extra,
 });
 
@@ -165,17 +168,17 @@ const M2E = 'M2E École Polytechnique';
 const vertical = { vertical: true };
 
 export const videoWorks = [
-  video('treezy-235-dadjinho', 'Clip « 235 Dadjinho »', 'Treezy', 'Clip'),
-  video('terrasse-du-palais-spot', 'Spot Terrasse du Palais, Dschang', 'Terrasse du Palais', 'Spot publicitaire'),
-  video('salama-semaine-mondiale-de-la-paix', 'Semaine mondiale de la paix', 'Salama Peace Initiative', 'Événementiel'),
-  video('fnjoe-annonce', 'Annonce du forum FNJOE à Sarh', FNJOE, 'Événementiel'),
-  video('treezy-teaser', 'Teaser du clip de Treezy', 'Treezy', 'Clip'),
-  video('m2e-rencontre', 'Rencontre à l’école', M2E, 'Événementiel'),
-  video('fnjoe-interview', 'Interview pour le forum FNJOE', FNJOE, 'Événementiel'),
-  video('m2e-journee-portes-ouvertes', 'Journée portes ouvertes', M2E, 'Motion design', vertical),
-  video('press-book-digital', 'Press-book digital', 'Willy Dev', 'Réseaux sociaux', vertical),
-  video('face-camera-conseils', 'Vidéo face caméra avec effets de lumière', '', 'Réseaux sociaux', vertical),
-  video('face-camera-bureau', 'Vidéo face caméra au bureau', '', 'Réseaux sociaux', vertical),
-  video('face-camera-salon', 'Vidéo face caméra au salon', '', 'Réseaux sociaux', vertical),
-  video('story-voyage-douala', 'Story de voyage à Douala', '', 'Réseaux sociaux', vertical),
+  video('treezy-235-dadjinho', 159, 'Clip « 235 Dadjinho »', 'Treezy', 'Clip'),
+  video('terrasse-du-palais-spot', 66, 'Spot Terrasse du Palais, Dschang', 'Terrasse du Palais', 'Spot publicitaire'),
+  video('salama-semaine-mondiale-de-la-paix', 121, 'Semaine mondiale de la paix', 'Salama Peace Initiative', 'Événementiel'),
+  video('fnjoe-annonce', 29, 'Annonce du forum FNJOE à Sarh', FNJOE, 'Événementiel'),
+  video('treezy-teaser', 32, 'Teaser du clip de Treezy', 'Treezy', 'Clip'),
+  video('m2e-rencontre', 77, 'Rencontre à l’école', M2E, 'Événementiel'),
+  video('fnjoe-interview', 352, 'Interview pour le forum FNJOE', FNJOE, 'Événementiel'),
+  video('m2e-journee-portes-ouvertes', 39, 'Journée portes ouvertes', M2E, 'Motion design', vertical),
+  video('press-book-digital', 34, 'Press-book digital', 'Willy Dev', 'Réseaux sociaux', vertical),
+  video('face-camera-conseils', 11, 'Vidéo face caméra avec effets de lumière', '', 'Réseaux sociaux', vertical),
+  video('face-camera-bureau', 26, 'Vidéo face caméra au bureau', '', 'Réseaux sociaux', vertical),
+  video('face-camera-salon', 44, 'Vidéo face caméra au salon', '', 'Réseaux sociaux', vertical),
+  video('story-voyage-douala', 31, 'Story de voyage à Douala', '', 'Réseaux sociaux', vertical),
 ];

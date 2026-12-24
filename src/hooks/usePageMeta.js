@@ -2,6 +2,15 @@ import { useEffect } from 'react';
 
 export const SITE_URL = 'https://willydev.online';
 
+// Build-time prerender only: the meta of the page being rendered, read by src/entry-server.jsx
+let recorded = null;
+const recordMeta = (meta) => { if (import.meta.env.SSR) recorded = meta; };
+export const takeRecordedMeta = () => {
+  const meta = recorded;
+  recorded = null;
+  return meta;
+};
+
 // Defaults mirror the static tags in index.html (home page).
 const DEFAULTS = {
   title: "Développeur web & mobile, design graphique et montage vidéo | Willy Dev, N'Djamena",
@@ -32,8 +41,9 @@ function setCanonical(href) {
 
 // Updates title, description, canonical, Open Graph / Twitter tags and an optional
 // JSON-LD block for the current page. Every value falls back to the home page.
-export function usePageMeta({ title, description, path = '/', image, type, jsonLd } = {}) {
+export function usePageMeta({ title, description, path = '/', image, type, jsonLd, noindex = false } = {}) {
   const jsonLdString = jsonLd ? JSON.stringify(jsonLd) : null;
+  recordMeta({ title: title ?? DEFAULTS.title, description: description ?? DEFAULTS.description, path, jsonLd: jsonLdString });
 
   useEffect(() => {
     const url = `${SITE_URL}${path}`;
@@ -44,6 +54,7 @@ export function usePageMeta({ title, description, path = '/', image, type, jsonL
     document.title = pageTitle;
     setCanonical(url);
     setMeta('name', 'description', pageDescription);
+    setMeta('name', 'robots', noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large');
     setMeta('property', 'og:type', type ?? DEFAULTS.type);
     setMeta('property', 'og:url', url);
     setMeta('property', 'og:title', pageTitle);
@@ -59,6 +70,8 @@ export function usePageMeta({ title, description, path = '/', image, type, jsonL
         document.head.querySelector(`meta[property="${key}"]`)?.remove());
     }
 
+    // Replaces the block already in the HTML sent by the server, if any
+    document.head.querySelectorAll('script[data-page-meta]').forEach((el) => el.remove());
     let script;
     if (jsonLdString) {
       script = document.createElement('script');
@@ -68,5 +81,5 @@ export function usePageMeta({ title, description, path = '/', image, type, jsonL
       document.head.appendChild(script);
     }
     return () => script?.remove();
-  }, [title, description, path, image, type, jsonLdString]);
+  }, [title, description, path, image, type, jsonLdString, noindex]);
 }
