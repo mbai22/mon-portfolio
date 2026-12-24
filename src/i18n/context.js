@@ -4,8 +4,6 @@ import en from './en';
 import ar from './ar';
 
 export const DICTIONARIES = { fr, en, ar };
-export const LOCALES = ['fr', 'en', 'ar'];
-export const STORAGE_KEY = 'wd-lang';
 
 const lookup = (dict, key) => key.split('.').reduce((v, k) => (v && typeof v === 'object' ? v[k] : undefined), dict);
 
@@ -22,7 +20,7 @@ export function makeT(locale) {
   };
 }
 
-export const I18nContext = createContext({ locale: 'fr', t: makeT('fr'), setLanguage: () => {}, dir: 'ltr' });
+export const I18nContext = createContext({ locale: 'fr', t: makeT('fr'), dir: 'ltr' });
 
 export function useI18n() {
   return useContext(I18nContext);

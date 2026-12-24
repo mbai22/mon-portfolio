@@ -10,6 +10,7 @@ import { I18nProvider } from './contexts/I18nContext.jsx'
 import { defaultContent } from './content/defaults'
 import { normalizePost } from './data/posts'
 import { serviceLinks } from './data/serviceLinks'
+import { alternatesOf, basenameOf, localizedPath, LOCALES, OG_LOCALES } from './i18n/routes'
 import { takeRecordedMeta } from './hooks/usePageMeta'
 
 // What the website assistant knows by default (public/api/chat.php)
@@ -22,29 +23,33 @@ export const knowledge = {
   testimonials: defaultContent.testimonials.map(({ name, role, content }) => ({ name, role, content })),
 }
 
+export const routes = { LOCALES, OG_LOCALES, alternatesOf, localizedPath }
 export const servicePaths = serviceLinks.map(({ slug }) => `/${slug}`)
 
 // Built-in articles, for the server-side blog pages and sitemap (public/api/page.php, sitemap.php)
 export const posts = defaultContent.posts.map(normalizePost)
 
-const page = (url) => (
+const page = (url, locale) => (
     <StrictMode>
-      <I18nProvider>
-        <StaticRouter location={url}>
+      <I18nProvider locale={locale}>
+        <StaticRouter location={localizedPath(url, locale)} basename={basenameOf(locale)}>
           <AppContent />
         </StaticRouter>
       </I18nProvider>
     </StrictMode>
 )
 
-export function render(url) {
-  return renderToString(page(url))
+// `url` has no language prefix
+export function render(url, locale = 'fr') {
+  takeRecordedMeta()
+  const html = renderToString(page(url, locale))
+  return { html, meta: takeRecordedMeta() }
 }
 
 // Same for pages in their own bundle (React.lazy): waits until everything is loaded
-export async function renderPage(url) {
+export async function renderPage(url, locale = 'fr') {
   takeRecordedMeta()
-  const { prelude } = await prerender(page(url), { progressiveChunkSize: Infinity })
+  const { prelude } = await prerender(page(url, locale), { progressiveChunkSize: Infinity })
   const html = await new Response(prelude).text()
   return { html, meta: takeRecordedMeta() }
 }

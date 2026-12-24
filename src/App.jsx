@@ -11,11 +11,14 @@ import Blog from './components/Blog'
 import FAQ from './components/FAQ'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
+import LanguageHint from './components/LanguageHint'
 import WhatsAppWidget from './components/WhatsAppWidget'
 import PortfolioPage from './pages/PortfolioPage'
 import BlogPostPage from './pages/BlogPostPage'
 import NotFoundPage from './pages/NotFoundPage'
-import { serviceLinks } from './data/serviceLinks'
+import { serviceLinks, servicePath } from './data/serviceLinks'
+import { useI18n } from './i18n/context'
+import { basenameOf } from './i18n/routes'
 import { usePageMeta } from './hooks/usePageMeta'
 import { ContentProvider } from './content/ContentContext'
 import { trackOutboundClicks, trackView } from './content/track'
@@ -43,7 +46,8 @@ function ChatBubble() {
 }
 
 function Home() {
-  usePageMeta({ path: '/' })
+  const { t } = useI18n()
+  usePageMeta({ title: t('meta.home.title'), description: t('meta.home.description'), path: '/' })
 
   return (
     <main>
@@ -65,6 +69,7 @@ function PageFallback() {
 }
 
 function PublicSite() {
+  const { locale } = useI18n()
   const { pathname } = useLocation()
 
   useEffect(() => { trackView(pathname) }, [pathname])
@@ -82,13 +87,14 @@ function PublicSite() {
           <Route path="/devis" element={<QuotePage />} />
           <Route path="/rendez-vous" element={<BookingPage />} />
           <Route path="/audit" element={<AuditPage />} />
-          {serviceLinks.map(({ slug }) => (
-            <Route key={slug} path={`/${slug}`} element={<ServicePage slug={slug} />} />
+          {serviceLinks.map((s) => (
+            <Route key={s.key} path={servicePath(s, locale)} element={<ServicePage service={s} />} />
           ))}
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </Suspense>
       <Footer />
+      <LanguageHint />
       <WhatsAppWidget />
       <ChatBubble />
     </>
@@ -134,8 +140,11 @@ export function AppContent() {
 }
 
 function App() {
+  const { locale } = useI18n()
+  // Private pages have no language in their address
+  const basename = window.location.pathname.startsWith(`/${locale}`) ? basenameOf(locale) : '/'
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={basename}>
       <AppContent />
     </BrowserRouter>
   )

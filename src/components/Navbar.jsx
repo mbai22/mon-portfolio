@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react';
-import { NavLink } from 'react-router-dom';
+import { NavLink, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import { useSectionNav } from '../hooks/useSectionNav';
 import { useI18n } from '../i18n/context';
+import { saveLocale } from '../i18n/preference';
+import { localizedPath } from '../i18n/routes';
 
 // `id` scrolls to a home-page section, `to` opens a separate page
 const navLinks = [
@@ -21,15 +23,17 @@ const LANGS = [
   { code: 'ar', short: 'ع' },
 ];
 
+// Plain links: each language has its own address, which search engines can follow
 function LanguageSwitch({ className = '' }) {
-  const { locale, setLanguage, t } = useI18n();
+  const { locale, t } = useI18n();
+  const { pathname } = useLocation();
   return (
     <div className={`lang-switch ${className}`} role="group" aria-label={t('lang.label')}>
       {LANGS.map((l) => (
-        <button key={l.code} type="button" lang={l.code} aria-pressed={locale === l.code} title={t(`lang.${l.code}`)}
-          className={locale === l.code ? 'active' : ''} onClick={() => setLanguage(l.code)}>
+        <a key={l.code} href={localizedPath(pathname, l.code)} hrefLang={l.code} lang={l.code} aria-current={locale === l.code ? 'true' : undefined} title={t(`lang.${l.code}`)}
+          className={locale === l.code ? 'active' : ''} onClick={() => saveLocale(l.code)}>
           {l.short}
-        </button>
+        </a>
       ))}
     </div>
   );

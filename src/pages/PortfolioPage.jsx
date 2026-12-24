@@ -3,7 +3,7 @@ import { Code2, PenTool, Clapperboard, Play, X, ChevronsRight, SplitSquareHorizo
 import Eyebrow from '../components/Eyebrow';
 import BeforeAfterList from '../components/BeforeAfter';
 import ProjectCard from '../components/ProjectCard';
-import { useContent, useProjects } from '../content/useContent';
+import { useCategoryLabel, useContent, useProjects } from '../content/useContent';
 import { usePageMeta, SITE_URL } from '../hooks/usePageMeta';
 import { useSectionNav } from '../hooks/useSectionNav';
 import { useI18n } from '../i18n/context';
@@ -34,6 +34,7 @@ function useFilter(items, key, allLabel = 'Tous') {
 
 function FilterTabs({ options, active, onChange }) {
   const { t } = useI18n();
+  const label = useCategoryLabel();
   return (
     <div className="pill-tabs">
       {options.map((option) => (
@@ -42,7 +43,7 @@ function FilterTabs({ options, active, onChange }) {
           onClick={() => onChange(option)}
           className={`pill-tab${active === option ? ' active' : ''}`}
         >
-          {option === 'Tous' ? t('pf.all') : option}
+          {option === 'Tous' ? t('pf.all') : label(option)}
         </button>
       ))}
     </div>
@@ -69,7 +70,7 @@ function EmptyState({ icon, title, text }) {
       <span className="pf-empty-icon">{icon}</span>
       <h3 className="pf-empty-title display">{title}</h3>
       <p>{text}</p>
-      <a href="/#contact" onClick={goTo('contact')} className="btn-pill">
+      <a href="#contact" onClick={goTo('contact')} className="btn-pill">
         Demander un devis
         <span className="circle-icon"><ChevronsRight size={16} /></span>
       </a>
@@ -107,6 +108,7 @@ function Lightbox({ work, onClose }) {
 
 function VideoCard({ video }) {
   const { t } = useI18n();
+  const label = useCategoryLabel();
   const [playing, setPlaying] = useState(false);
   const poster = video.poster ?? (video.youtubeId ? `https://i.ytimg.com/vi/${video.youtubeId}/hqdefault.jpg` : undefined);
 
@@ -132,7 +134,7 @@ function VideoCard({ video }) {
         )}
       </div>
       <div className="pf-video-body">
-        <span className="media-card-kicker display">{video.category}</span>
+        <span className="media-card-kicker display">{label(video.category)}</span>
         <h3 className="media-card-title">{video.title}</h3>
         {video.client && <p className="media-card-meta">{video.client}</p>}
       </div>
@@ -157,12 +159,13 @@ export default function PortfolioPage() {
   const video = useFilter(videoWorks, 'category');
   const wideVideos = video.filtered.filter((item) => !item.vertical);
   const verticalVideos = video.filtered.filter((item) => item.vertical);
+  const label = useCategoryLabel();
   const [openWork, setOpenWork] = useState(null);
   const goTo = useSectionNav();
 
   usePageMeta({
-    title: "Portfolio : applications web et mobiles, design graphique, montage vidéo | Willy Dev",
-    description: "Toutes les réalisations de Willy Dev à N'Djamena : sites internet et applications web et mobiles, logos et identités visuelles, montages vidéo.",
+    title: t('meta.portfolio.title'),
+    description: t('meta.portfolio.description'),
     path: '/portfolio',
     jsonLd: videoJsonLd(videoWorks),
   });
@@ -234,9 +237,9 @@ export default function PortfolioPage() {
                   onClick={() => setOpenWork(work)}
                   aria-label={t('pf.zoom', { title: work.title })}
                 >
-                  <img src={work.image} alt={`${work.title}, ${work.category.toLowerCase()} réalisé pour ${work.client}`} loading="lazy" />
+                  <img src={work.image} alt={`${work.title}, ${t('pf.made', { category: label(work.category).toLowerCase(), client: work.client })}`} loading="lazy" />
                   <span className="pf-design-caption">
-                    <span className="pf-design-category">{work.category}</span>
+                    <span className="pf-design-category">{label(work.category)}</span>
                     <span className="pf-design-title">{work.title}</span>
                   </span>
                 </button>
@@ -284,7 +287,7 @@ export default function PortfolioPage() {
             />
           )}
           <div className="cards-cta">
-            <a href="/#contact" onClick={goTo('contact')} className="btn-pill">
+            <a href="#contact" onClick={goTo('contact')} className="btn-pill">
               {t('pf.cta')}
               <span className="circle-icon"><ChevronsRight size={16} /></span>
             </a>

@@ -8,12 +8,16 @@ require __DIR__ . '/_posts.php';
 header('Content-Type: application/xml; charset=utf-8');
 
 $urls = '';
-$pages = [
-    '/', '/creation-site-internet-ndjamena', '/application-mobile-tchad', '/logo-design-graphique-ndjamena',
-    '/montage-video-ndjamena', '/portfolio', '/devis', '/rendez-vous', '/audit',
-];
-foreach ($pages as $path) {
-    $urls .= "  <url><loc>https://willydev.online$path</loc></url>\n";
+// Written by scripts/prerender.mjs: for each page, its address in every language
+$pages = json_decode((string) @file_get_contents(__DIR__ . '/_pages.json'), true) ?: [];
+foreach ($pages as $versions) {
+    $links = '';
+    foreach ($versions as $v) {
+        $links .= "    <xhtml:link rel=\"alternate\" hreflang=\"{$v['lang']}\" href=\"{$v['href']}\"/>\n";
+    }
+    foreach (array_unique(array_column($versions, 'href')) as $href) {
+        $urls .= "  <url>\n    <loc>$href</loc>\n$links  </url>\n";
+    }
 }
 foreach (blog_posts() as $p) {
     $date = $p['updated'] ?: $p['date'];
@@ -21,4 +25,4 @@ foreach (blog_posts() as $p) {
     $urls .= "  <url><loc>https://willydev.online/blog/{$p['slug']}</loc>$lastmod</url>\n";
 }
 echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n"
-    . '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n" . $urls . "</urlset>\n";
+    . '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">' . "\n" . $urls . "</urlset>\n";

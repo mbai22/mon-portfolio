@@ -38,6 +38,12 @@ DirectoryIndex index.html
   RewriteRule ^assets/ - [L,R=404]
 
   RewriteRule ^(portfolio|devis|rendez-vous|audit|creation-site-internet-ndjamena|application-mobile-tchad|logo-design-graphique-ndjamena|montage-video-ndjamena)/?$ pages/$1.html [L]
+  # English and Arabic versions (addresses in src/data/serviceLinks.js)
+  RewriteRule ^(en|ar)/?$ pages/$1.html [L]
+  RewriteRule ^(en|ar)/(portfolio|devis|rendez-vous|audit|web-design-ndjamena-chad|mobile-app-development-chad|graphic-design-ndjamena-chad|video-editing-ndjamena-chad)/?$ pages/$1/$2.html [L]
+  # Articles are in French: same page, whose canonical address is /blog/...
+  RewriteRule ^(en|ar)/blog/([a-z0-9-]+)/?$ api/page.php?post=$2 [L]
+
   RewriteRule ^(admin|client|document)(/|$) app.html [L]
   RewriteRule ^blog/([a-z0-9-]+)/?$ api/page.php?post=$1 [L]
 

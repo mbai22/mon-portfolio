@@ -30,8 +30,8 @@ export default function BookingPage() {
   const [state, setState] = useState({ status: 'idle', error: '' });
 
   usePageMeta({
-    title: 'Réserver un appel découverte gratuit | Willy Dev',
-    description: "Réservez un appel gratuit de 15 minutes avec Willy Dev pour parler de votre site, application, logo ou vidéo. N'Djamena, Tchad.",
+    title: t('meta.booking.title'),
+    description: t('meta.booking.description'),
     path: '/rendez-vous',
   });
 

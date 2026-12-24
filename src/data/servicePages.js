@@ -1,10 +1,11 @@
-// Contenu des pages de services, écrites pour les recherches Google à N'Djamena et au Tchad.
+// Contenu des pages de services (par `key` de serviceLinks.js), écrites pour les recherches Google à N'Djamena et au Tchad.
+// Les textes anglais et arabes sont dans servicePages.en.js et servicePages.ar.js.
 // Les prix viennent de l'estimateur (modifiable dans /admin) :
 // - priceTypes : types de projet affichés dans « Tarifs »
 // - priceOptions : options proposées en complément
 // Exemples : projectTypes (projets de développement), works (ids de portfolio.js) ou videos (ids).
 export const servicePages = {
-  'creation-site-internet-ndjamena': {
+  site: {
     title: "Création de site internet à N'Djamena, Tchad | Willy Dev",
     description: "Création de sites internet à N'Djamena : site vitrine, boutique en ligne avec Mobile Money, refonte. Rapide sur mobile, prêt pour Google. Devis gratuit.",
     serviceType: 'Création de site internet',
@@ -41,7 +42,7 @@ export const servicePages = {
     post: { slug: 'pourquoi-entreprise-ndjamena-besoin-site-internet', label: "Pourquoi une entreprise à N'Djamena a besoin d'un site internet" },
   },
 
-  'application-mobile-tchad': {
+  app: {
     title: "Développement d'application mobile au Tchad | Willy Dev",
     description: "Développeur d'applications mobiles et web au Tchad : Android, iOS, Mobile Money, français et arabe. Du cadrage à la publication. Devis gratuit à N'Djamena.",
     serviceType: "Développement d'applications mobiles et web",
@@ -79,7 +80,7 @@ export const servicePages = {
     post: { slug: 'creer-application-mobile-tchad-cout-etapes', label: 'Créer une application mobile au Tchad : étapes, délais et budget' },
   },
 
-  'logo-design-graphique-ndjamena': {
+  design: {
     title: "Graphiste à N'Djamena : logo, affiche, flyer | Willy Dev",
     description: "Graphiste à N'Djamena, Tchad : création de logo, identité visuelle, affiches, flyers, roll-up, étiquettes et visuels réseaux sociaux. Devis gratuit.",
     serviceType: 'Design graphique et création de logo',
@@ -116,7 +117,7 @@ export const servicePages = {
     post: { slug: 'identite-visuelle-videos-reseaux-sociaux-entreprise-tchad', label: 'Identité visuelle et vidéos pour les réseaux sociaux : se démarquer au Tchad' },
   },
 
-  'montage-video-ndjamena': {
+  video: {
     title: "Montage vidéo à N'Djamena : spot, clip, événement | Willy Dev",
     description: "Monteur vidéo à N'Djamena, Tchad : spots publicitaires, clips, événements, motion design et vidéos courtes pour Facebook et TikTok. Devis gratuit.",
     serviceType: 'Montage vidéo et motion design',

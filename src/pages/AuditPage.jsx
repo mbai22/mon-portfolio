@@ -34,8 +34,8 @@ export default function AuditPage() {
   const [available, setAvailable] = useState(true);
 
   usePageMeta({
-    title: 'Audit gratuit de votre site internet : vitesse, Google, mobile | Willy Dev',
-    description: "Testez gratuitement votre site : vitesse sur mobile, référencement Google, accessibilité et sécurité. Rapport immédiat et conseils d'un développeur à N'Djamena.",
+    title: t('meta.audit.title'),
+    description: t('meta.audit.description'),
     path: '/audit',
   });
 

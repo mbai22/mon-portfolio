@@ -1,7 +1,45 @@
 // Textes des pages autres que l'accueil (français)
 export default {
+  // Titles and descriptions shown by search engines
+  meta: {
+    home: {
+      title: "Développeur web, graphiste et monteur vidéo à N'Djamena | Willy Dev",
+      description: "Willy Dev crée vos applications web et mobiles, sites internet, logos et identités visuelles, et réalise vos montages vidéo à N'Djamena, Tchad. Devis gratuit."
+    },
+    portfolio: {
+      title: "Portfolio : sites, applications, design et vidéo | Willy Dev",
+      description: "Toutes les réalisations de Willy Dev à N'Djamena : sites internet et applications web et mobiles, logos et identités visuelles, montages vidéo."
+    },
+    quote: {
+      title: "Estimez le prix de votre site ou application en FCFA | Willy Dev",
+      description: "Estimation gratuite et immédiate du prix d'un site internet, d'une application, d'un logo ou d'un montage vidéo à N'Djamena. Devis précis sur WhatsApp."
+    },
+    booking: {
+      title: "Réserver un appel découverte gratuit | Willy Dev",
+      description: "Réservez un appel gratuit de 15 minutes avec Willy Dev pour parler de votre site, application, logo ou vidéo. N'Djamena, Tchad."
+    },
+    audit: {
+      title: "Audit gratuit de votre site : vitesse, Google, mobile | Willy Dev",
+      description: "Testez gratuitement votre site : vitesse sur mobile, référencement Google, accessibilité et sécurité. Rapport immédiat et conseils d'un développeur à N'Djamena."
+    }
+  },
+  // Service pages
+  sp: {
+    quote: "Demander un devis gratuit",
+    estimate: "Estimer le prix en ligne",
+    prices: "Tarifs",
+    from: "dès",
+    options: "En option",
+    note: "Prix de départ indicatifs. Le devis précis est gratuit.",
+    portfolio: "Voir tout le portfolio",
+    faq: "Questions fréquentes",
+    read: "À lire aussi :",
+    others: "Mes autres services",
+    home: "Accueil"
+  },
   dateLocale: 'fr-FR',
   pf: {
+    made: "{category} réalisé pour {client}",
     eyebrow: 'Portfolio', title: 'Toutes mes réalisations', jump: 'Sections du portfolio', soon: 'Bientôt', all: 'Tous',
     text: 'Sites internet et applications web et mobiles, design graphique et montage vidéo : une sélection de projets réalisés pour mes clients.',
     sectionDev: 'Développement', sectionDesign: 'Design graphique', sectionVideo: 'Montage vidéo', sectionBa: 'Avant / après',

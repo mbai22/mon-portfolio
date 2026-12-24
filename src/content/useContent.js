@@ -9,11 +9,14 @@ export function useContent() {
 }
 
 export function useProjects() {
-  const { projects } = useContent();
-  return useMemo(() => ({
-    projects,
-    filters: ['Tous', ...new Set(projects.map((p) => p.type).filter(Boolean))],
-  }), [projects]);
+  const { content, customized } = useContext(ContentContext);
+  const { locale, t } = useI18n();
+  return useMemo(() => {
+    // `kind` keeps the French type, the same in every language
+    const names = locale === 'fr' || customized?.has('projects') ? {} : t('projects');
+    const projects = content.projects.map((p) => ({ ...p, kind: p.type, ...names[p.id] }));
+    return { projects, filters: ['Tous', ...new Set(projects.map((p) => p.type).filter(Boolean))] };
+  }, [content.projects, customized, locale, t]);
 }
 
 // Newest first, with cover/thumbnail URLs resolved
@@ -23,6 +26,12 @@ export function usePosts() {
     () => posts.map(normalizePost).sort((a, b) => String(b.date).localeCompare(String(a.date))),
     [posts],
   );
+}
+
+// Portfolio category in the visitor's language (categories are stored in French)
+export function useCategoryLabel() {
+  const { t } = useI18n();
+  return (category) => t('categories')[category] || category;
 }
 
 // A content section in the visitor's language: the built-in translation (src/i18n/<lang>.js)

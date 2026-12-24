@@ -5,25 +5,32 @@ import Eyebrow from '../components/Eyebrow';
 import PageHeader from '../components/PageHeader';
 import ProjectCard from '../components/ProjectCard';
 import WhatsAppIcon from '../components/WhatsAppIcon';
-import { useContent } from '../content/useContent';
+import { useCategoryLabel, useLocalizedSection, useProjects } from '../content/useContent';
 import { usePageMeta, SITE_URL } from '../hooks/usePageMeta';
 import { designWorks, videoWorks } from '../data/portfolio';
-import { serviceLinks } from '../data/serviceLinks';
+import { serviceLinks, servicePath } from '../data/serviceLinks';
 import { servicePages } from '../data/servicePages';
+import arabic from '../data/servicePages.ar';
+import english from '../data/servicePages.en';
 import { WHATSAPP_NUMBER } from '../data/social';
 import { useI18n } from '../i18n/context';
+import { localizedPath } from '../i18n/routes';
 
-const fcfa = (n) => `${new Intl.NumberFormat('fr-FR').format(n)} FCFA`;
+const TRANSLATIONS = { en: english, ar: arabic };
+// Isolated so the amount keeps its order inside Arabic text
+const Fcfa = ({ n, plus }) => <bdi dir="ltr">{plus && '+ '}{new Intl.NumberFormat('fr-FR').format(n)} FCFA</bdi>;
 // Keeps the order of `ids` and skips what no longer exists
 const pick = (list, ids = []) => ids.map((id) => list?.find((x) => x.id === id)).filter(Boolean);
 
 function Examples({ page, projects }) {
+  const { t } = useI18n();
+  const label = useCategoryLabel();
   if (page.works) {
     return (
       <div className="pf-design-grid">
         {pick(designWorks, page.works).map((work) => (
           <figure key={work.id} className="pf-design-item sp-work">
-            <img src={work.image} alt={`${work.title}, ${work.category.toLowerCase()} réalisé pour ${work.client}`} loading="lazy" />
+            <img src={work.image} alt={`${work.title}, ${t('pf.made', { category: label(work.category).toLowerCase(), client: work.client })}`} loading="lazy" />
             <figcaption className="pf-design-caption">
               <span className="pf-design-category">{work.client}</span>
               <span className="pf-design-title">{work.title}</span>
@@ -52,17 +59,18 @@ function Examples({ page, projects }) {
   );
 }
 
-// Service landing pages. Their content is written in French only, whatever the interface language.
-export default function ServicePage({ slug }) {
-  const page = servicePages[slug];
-  const { estimator, projects } = useContent();
-  const { t } = useI18n();
-  const path = `/${slug}`;
-  const url = `${SITE_URL}${path}`;
+// Service landing pages (see src/data/serviceLinks.js)
+export default function ServicePage({ service }) {
+  const { t, locale } = useI18n();
+  const page = { ...servicePages[service.key], ...TRANSLATIONS[locale]?.[service.key] };
+  const estimator = useLocalizedSection('estimator');
+  const { projects } = useProjects();
+  const path = `/${service.slug}`;
+  const url = SITE_URL + localizedPath(path, locale);
 
   const prices = pick(estimator.projectTypes, page.priceTypes);
   const options = pick(estimator.options, page.priceOptions);
-  const examples = page.projectTypes ? projects.filter((p) => page.projectTypes.includes(p.type)).slice(0, 2) : [];
+  const examples = page.projectTypes ? projects.filter((p) => page.projectTypes.includes(p.kind)).slice(0, 2) : [];
   const hasExamples = page.works || page.videos || examples.length > 0;
   const waHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(page.whatsapp)}`;
 
@@ -91,7 +99,7 @@ export default function ServicePage({ slug }) {
         {
           '@type': 'BreadcrumbList',
           itemListElement: [
-            { '@type': 'ListItem', position: 1, name: 'Accueil', item: `${SITE_URL}/` },
+            { '@type': 'ListItem', position: 1, name: t('sp.home'), item: SITE_URL + localizedPath('/', locale) },
             { '@type': 'ListItem', position: 2, name: page.eyebrow, item: url },
           ],
         },
@@ -99,17 +107,17 @@ export default function ServicePage({ slug }) {
     },
   });
 
-  useEffect(() => { window.scrollTo({ top: 0, behavior: 'instant' }); }, [slug]);
+  useEffect(() => { window.scrollTo({ top: 0, behavior: 'instant' }); }, [service.key]);
 
   return (
-    <main lang="fr" dir="ltr">
+    <main>
       <PageHeader eyebrow={page.eyebrow} title={page.h1} text={page.intro}>
         <div className="sp-actions">
           <a href={waHref} target="_blank" rel="noopener noreferrer" className="btn-pill">
-            Demander un devis gratuit
+            {t('sp.quote')}
             <span className="circle-icon"><WhatsAppIcon size={16} /></span>
           </a>
-          <Link to="/devis" className="btn-ghost">Estimer le prix en ligne</Link>
+          <Link to="/devis" className="btn-ghost">{t('sp.estimate')}</Link>
         </div>
       </PageHeader>
 
@@ -121,24 +129,24 @@ export default function ServicePage({ slug }) {
               : <h2 key={block.h2}>{block.h2}</h2>))}
           </div>
           <aside className="tool-card sp-prices">
-            <h2 className="display">Tarifs</h2>
+            <h2 className="display">{t('sp.prices')}</h2>
             <ul>
               {prices.map((p) => (
                 <li key={p.id}>
                   <span><strong>{p.label}</strong>{p.description}</span>
-                  <span className="sp-price">dès {fcfa(p.base)}</span>
+                  <span className="sp-price">{t('sp.from')} <Fcfa n={p.base} /></span>
                 </li>
               ))}
             </ul>
             {options.length > 0 && (
               <>
-                <h3>En option</h3>
+                <h3>{t('sp.options')}</h3>
                 <ul className="sp-options">
-                  {options.map((o) => <li key={o.id}><span>{o.label}</span><span className="sp-price">+ {fcfa(o.price)}</span></li>)}
+                  {options.map((o) => <li key={o.id}><span>{o.label}</span><span className="sp-price"><Fcfa n={o.price} plus /></span></li>)}
                 </ul>
               </>
             )}
-            <p className="tool-help">Prix de départ indicatifs. Le devis précis est gratuit.</p>
+            <p className="tool-help">{t('sp.note')}</p>
           </aside>
         </div>
       </section>
@@ -164,7 +172,7 @@ export default function ServicePage({ slug }) {
             <Examples page={page} projects={examples} />
             <p className="sp-more">
               <Link to="/portfolio" className="btn-pill">
-                Voir tout le portfolio
+                {t('sp.portfolio')}
                 <span className="circle-icon"><ChevronsRight size={16} /></span>
               </Link>
             </p>
@@ -174,7 +182,7 @@ export default function ServicePage({ slug }) {
 
       <section className="section section-dark faq-section">
         <div className="container sp-faq">
-          <div className="section-head"><h2 className="section-title">Questions fréquentes</h2></div>
+          <div className="section-head"><h2 className="section-title">{t('sp.faq')}</h2></div>
           <div className="faq-list">
             {page.faq.map((item, i) => (
               <details key={item.q} className="faq-item" open={i === 0}>
@@ -186,16 +194,17 @@ export default function ServicePage({ slug }) {
               </details>
             ))}
           </div>
-          <p className="sp-post">À lire aussi : <Link to={`/blog/${page.post.slug}`}>{page.post.label}</Link></p>
+          {/* Articles are in French only */}
+          {locale === 'fr' && <p className="sp-post">{t('sp.read')} <Link to={`/blog/${page.post.slug}`}>{page.post.label}</Link></p>}
         </div>
       </section>
 
       <section className="section section-darker sp-others">
         <div className="container">
-          <Eyebrow>Mes autres services</Eyebrow>
+          <Eyebrow>{t('sp.others')}</Eyebrow>
           <ul className="service-links">
-            {serviceLinks.filter((s) => s.slug !== slug).map((s) => (
-              <li key={s.slug}><Link to={`/${s.slug}`}>{t(`servicePages.${s.key}`)} <ArrowUpRight size={16} aria-hidden="true" /></Link></li>
+            {serviceLinks.filter((s) => s.key !== service.key).map((s) => (
+              <li key={s.key}><Link to={servicePath(s, locale)}>{t(`servicePages.${s.key}`)} <ArrowUpRight size={16} aria-hidden="true" /></Link></li>
             ))}
           </ul>
         </div>

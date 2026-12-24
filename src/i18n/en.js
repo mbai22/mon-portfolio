@@ -57,8 +57,8 @@ export default {
     },
   },
   servicePages: {
-    label: "Services in detail (in French)", site: "Website creation in N'Djamena", app: "Mobile apps in Chad",
-    design: "Logo and graphic design in N'Djamena", video: "Video editing in N'Djamena",
+    label: "Services in detail", site: "Web design in N'Djamena", app: "Mobile app development in Chad",
+    design: "Graphic design in N'Djamena", video: "Video editing in N'Djamena",
   },
   footer: {
     ctaTitle1: 'Ready to launch', ctaTitle2: 'your project?', ctaCard1: 'Book a free', ctaCard2: '15-minute discovery call',

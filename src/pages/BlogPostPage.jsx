@@ -24,7 +24,7 @@ function Block({ block }) {
 export default function BlogPostPage() {
   const { slug } = useParams();
   const posts = usePosts();
-  const { t } = useI18n();
+  const { t, locale, dir } = useI18n();
   const formatDate = useDateFormat();
   const { loaded } = useContentStatus();
   const post = posts.find((p) => p.slug === slug);
@@ -39,6 +39,7 @@ export default function BlogPostPage() {
     path,
     image: absImage,
     type: 'article',
+    frenchOnly: true,
     jsonLd: {
       '@context': 'https://schema.org',
       '@type': 'BlogPosting',
@@ -66,12 +67,13 @@ export default function BlogPostPage() {
 
   return (
     <main>
-      <article>
+      {/* Articles are written in French, whatever the language of the page around them */}
+      <article lang="fr" dir="ltr">
         <header className="article-header section-darker">
           <div className="container article-container">
             {post.category && <Eyebrow>{post.category}</Eyebrow>}
             <h1 className="article-title">{post.title}</h1>
-            <p className="article-meta">
+            <p className="article-meta" lang={locale} dir={dir}>
               {t('post.by')} · <time dateTime={post.date}>{formatDate(post.date)}</time> · {t('post.read', { t: post.readTime })}
             </p>
           </div>
@@ -90,7 +92,7 @@ export default function BlogPostPage() {
             <div className="article-body">
               {post.body.map((block, i) => <Block key={i} block={block} />)}
             </div>
-            <a href="#contact" onClick={goTo('contact')} className="btn-pill article-cta">
+            <a href="#contact" onClick={goTo('contact')} className="btn-pill article-cta" lang={locale} dir={dir}>
               {t('post.quote')}
               <span className="circle-icon" aria-hidden="true"><ChevronsRight size={16} /></span>
             </a>

@@ -25,8 +25,8 @@ export default function QuotePage() {
   const [details, setDetails] = useState('');
 
   usePageMeta({
-    title: 'Estimez le prix de votre site ou application en FCFA | Willy Dev',
-    description: "Estimation gratuite et immédiate du prix d'un site internet, d'une application, d'un logo ou d'un montage vidéo à N'Djamena. Devis précis sur WhatsApp.",
+    title: t('meta.quote.title'),
+    description: t('meta.quote.description'),
     path: '/devis',
   });
 

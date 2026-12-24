@@ -1,7 +1,91 @@
 // English text for the pages other than the home page
 export default {
+  // Titles and descriptions shown by search engines
+  meta: {
+    home: {
+      title: "Web Developer, Graphic Designer & Video Editor in Chad | Willy Dev",
+      description: "Willy Dev builds websites, web and mobile apps, logos and brand identities, and edits videos in N'Djamena, Chad, for local and international clients."
+    },
+    portfolio: {
+      title: "Portfolio: Websites, Apps, Design and Video | Willy Dev",
+      description: "Work by Willy Dev in N'Djamena, Chad: websites, web and mobile apps, logos, brand identities and video editing for companies and associations."
+    },
+    quote: {
+      title: "Estimate the Cost of Your Website or App in Chad | Willy Dev",
+      description: "Free, instant cost estimate for a website, app, logo or video edit in N'Djamena, Chad. Prices in CFA francs, then a precise quote on WhatsApp."
+    },
+    booking: {
+      title: "Book a Free Discovery Call | Willy Dev",
+      description: "Book a free 15-minute call with Willy Dev to talk about your website, app, logo or video. Based in N'Djamena, Chad, working worldwide."
+    },
+    audit: {
+      title: "Free Website Audit: Speed, Google, Mobile | Willy Dev",
+      description: "Test your website for free: mobile speed, Google SEO, accessibility and security. Instant report and advice from a developer in N'Djamena, Chad."
+    }
+  },
+  // Service pages
+  sp: {
+    quote: "Get a free quote",
+    estimate: "Estimate the price online",
+    prices: "Prices",
+    from: "from",
+    options: "Options",
+    note: "Indicative starting prices. The precise quote is free.",
+    portfolio: "See the whole portfolio",
+    faq: "Frequently asked questions",
+    read: "Read also:",
+    others: "My other services",
+    home: "Home"
+  },
+  // Portfolio categories and built-in projects (by id), French elsewhere
+  categories: {
+    "Réseaux sociaux": "Social media",
+    "Affiche & flyer": "Posters & flyers",
+    "Carte de visite": "Business cards",
+    Logo: "Logo",
+    "Identité visuelle": "Brand identity",
+    Packaging: "Packaging",
+    "Roll-up & signalétique": "Roll-ups & signage",
+    "Spot publicitaire": "Commercials",
+    Clip: "Music videos",
+    "Événementiel": "Events",
+    "Motion design": "Motion design"
+  },
+  projects: {
+    "1": {
+      title: "Dynamic quiz platform",
+      type: "Web application",
+      description: "Students practise by subject with real-time scoring"
+    },
+    "2": {
+      title: "Local online store",
+      type: "Online store",
+      description: "Online shop with mobile payment and stock management"
+    },
+    "3": {
+      title: "Creative portfolio",
+      type: "Showcase website",
+      description: "Modern portfolio site with animations and responsive design"
+    },
+    "4": {
+      title: "Admin dashboard",
+      type: "SaaS application",
+      description: "Administration dashboard with charts and analytics"
+    },
+    "5": {
+      title: "Booking app",
+      type: "Web application",
+      description: "Real-time room booking system"
+    },
+    "6": {
+      title: "REST API platform",
+      type: "Backend",
+      description: "Complete RESTful API with authentication and documentation"
+    }
+  },
   dateLocale: 'en-GB',
   pf: {
+    made: "{category} for {client}",
     eyebrow: 'Portfolio', title: 'All my work', jump: 'Portfolio sections', soon: 'Soon', all: 'All',
     text: 'Websites, web and mobile apps, graphic design and video editing: a selection of projects made for my clients.',
     sectionDev: 'Development', sectionDesign: 'Graphic design', sectionVideo: 'Video editing', sectionBa: 'Before / after',

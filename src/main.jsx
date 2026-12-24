@@ -18,6 +18,8 @@ import './css/service-page.css'
 import App from './App.jsx'
 import { serviceLinks } from './data/serviceLinks'
 import { I18nProvider } from './contexts/I18nContext.jsx'
+import { browserLocale, savedLocale } from './i18n/preference'
+import { localeFromPath, stripLocale } from './i18n/routes'
 
 // Register Service Worker for PWA (production only: it caches cache-first and would serve stale modules in dev)
 if (import.meta.env.PROD && 'serviceWorker' in navigator) {
@@ -32,9 +34,19 @@ if (import.meta.env.PROD && 'serviceWorker' in navigator) {
   });
 }
 
+const { pathname, search, hash } = window.location
+// A client's private page has one address for all languages: use the visitor's own
+const isPrivate = /^\/(client|document)\//.test(pathname)
+const locale = isPrivate ? savedLocale() || browserLocale() || 'fr' : localeFromPath(pathname)
+
+// Back on the home page after choosing another language
+if (pathname === '/' && savedLocale() && savedLocale() !== 'fr') {
+  window.location.replace(`/${savedLocale()}${search}${hash}`)
+}
+
 const app = (
   <StrictMode>
-    <I18nProvider>
+    <I18nProvider locale={locale}>
       <App />
     </I18nProvider>
   </StrictMode>
@@ -46,14 +58,14 @@ const PAGE_BUNDLES = {
   '/devis': () => import('./pages/QuotePage'),
   '/rendez-vous': () => import('./pages/BookingPage'),
   '/audit': () => import('./pages/AuditPage'),
-  ...Object.fromEntries(serviceLinks.map(({ slug }) => [`/${slug}`, () => import('./pages/ServicePage')])),
+  ...Object.fromEntries(serviceLinks.flatMap(({ slug, intlSlug }) => [slug, intlSlug].map((s) => [`/${s}`, () => import('./pages/ServicePage')]))),
 }
 
 // - Home and /portfolio are prerendered at build time (scripts/prerender.mjs): reuse that HTML.
 // - data-static: the HTML is there for search engines and the first paint; React replaces it.
 // - Other pages are served from an empty shell (app.html) and rendered from scratch.
 if ('static' in root.dataset) {
-  const bundle = PAGE_BUNDLES[window.location.pathname.replace(/\/$/, '')]
+  const bundle = PAGE_BUNDLES[stripLocale(pathname)]
   Promise.resolve(bundle?.()).catch(() => {}).then(() => createRoot(root).render(app))
 } else if (root.hasChildNodes()) {
   hydrateRoot(root, app)

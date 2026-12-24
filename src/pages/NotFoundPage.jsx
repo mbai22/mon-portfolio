@@ -7,7 +7,7 @@ import { useI18n } from '../i18n/context';
 export default function NotFoundPage() {
   const { t } = useI18n();
 
-  usePageMeta({ title: 'Page introuvable | Willy Dev', path: '/', noindex: true });
+  usePageMeta({ title: `${t('notFound.title')} | Willy Dev`, path: '/', noindex: true });
 
   return (
     <main>

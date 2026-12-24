@@ -3,7 +3,7 @@ import { ArrowUpRight, Mail } from 'lucide-react';
 import WhatsAppIcon from './WhatsAppIcon';
 import { useSectionNav } from '../hooks/useSectionNav';
 import { socialLinks, CONTACT_EMAIL } from '../data/social';
-import { serviceLinks } from '../data/serviceLinks';
+import { serviceLinks, servicePath } from '../data/serviceLinks';
 import { useI18n } from '../i18n/context';
 
 const footerLinks = {
@@ -25,7 +25,7 @@ const footerLinks = {
 
 export default function Footer() {
   const goTo = useSectionNav();
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
 
   return (
     <footer className="footer">
@@ -108,7 +108,7 @@ export default function Footer() {
 
           <ul className="footer-links footer-services" aria-label={t('servicePages.label')}>
             {serviceLinks.map((s) => (
-              <li key={s.slug}><Link to={`/${s.slug}`}>{t(`servicePages.${s.key}`)}</Link></li>
+              <li key={s.key}><Link to={servicePath(s, locale)}>{t(`servicePages.${s.key}`)}</Link></li>
             ))}
           </ul>
 
